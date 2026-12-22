@@ -4,7 +4,8 @@
 {% set f = page.frontmatter %}{#- The panel writes a project as its file, a person may write its name. -#}{% set related = f.project | default("") or "" %}{% set related = related | split("/") | last | replace(".typ", "") %}{% set project = f.made_with is defined and f.made_with %}
 <article>
 <header class="wrap page-head"><h1>{{ page.title }}</h1>{% if page.summary %}<p>{{ page.summary }}</p>{% endif %}
-{% if page.date and not project %}<p class="meta"><time datetime="{{ page.date }}">{{ page.date | date(t("date")) }}</time><span>{{ t("minutes", n=page.reading_time) }}</span>{% for term in page.term_links.tags | default([]) %}<a href="{{ term.url }}">{{ term.name }}</a>{% endfor %}</p>
+{% if page.date and not project %}<p class="meta"><time datetime="{{ page.date }}">{{ page.date | date(t("date")) }}</time><span>{{ t("minutes", n=page.reading_time) }}</span>{% for term in page.term_links.tags | default([]) %}<a href="{{ term.url }}">{{ term.name }}</a>{% endfor %}{% if page.pdf %}<a href="{{ page.pdf }}" type="application/pdf" download>{{ t("pdf") }}</a>{% endif %}</p>
+{% elif page.pdf %}<p class="meta"><a href="{{ page.pdf }}" type="application/pdf" download>{{ t("pdf") }}</a></p>
 {% endif %}</header>
 <div class="wrap reading"><div class="lift"><div class="sheet prose">
 {{ page.content }}

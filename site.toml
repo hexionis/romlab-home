@@ -11,6 +11,10 @@ main = [
   { title = "Hakkında", url = "/hakkinda/" },
 ]
 
+# Her sayfanın bir de PDF'i olur (templates/pdf.typ).
+[build]
+pdf = true
+
 [taxonomies]
 tags = { title = "Etiketler" }
 
