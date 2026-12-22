@@ -1,6 +1,6 @@
 # romlab.dev — site planı
 
-Durum (22.12.2026): kesim matı tasarımı onaylandı; iskelet, tema ve sayfalar kuruldu. Sırada ilk gerçek içerik ve yayın var. Onaylanan taslak: [design/mat.html](design/mat.html); önceki deneme: [design/home.html](design/home.html).
+Durum (22.12.2026): kesim matı tasarımı onaylandı; iskelet, tema ve sayfalar kuruldu. İlk yazı (Typeset tanıtımı) yayına hazır; sırada sunucu kurulumu var. Onaylanan taslak: [design/mat.html](design/mat.html); önceki deneme: [design/home.html](design/home.html).
 
 ## Amaç
 
@@ -47,4 +47,3 @@ Her sayfada arama vardır.
 ## Senden gerekenler
 
 - Yayında görünecek projelerin listesi. Sitede şimdi yalnızca herkese açık depolar var: Typeset, Apeiron, Interpres, Atlas.
-- İlk gerçek yazının konusu. `content/blog/` içindeki üç yazı örnek taslaktır, yayına girmez; ilk gerçek yazıyla birlikte silinecek.

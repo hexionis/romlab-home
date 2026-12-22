@@ -2,7 +2,6 @@
   title: "Typeset: düz yazıdan siteye",
   date: datetime(year: 2026, month: 12, day: 22),
   summary: "Typst ile yazdığın dosyaları hızlı ve erişilebilir bir siteye çeviren tek dosyalık program. Bu site de onunla yapıldı.",
-  draft: true,
   project: "/content/projeler/typeset.typ",
   tags: ("typst", "site yapımı"),
 ))<frontmatter>
