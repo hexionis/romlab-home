@@ -11,7 +11,7 @@ Republic of Makers: donanım, yazılım ve aradaki her şeyi kendi elleriyle yap
 | Konu | Karar |
 |---|---|
 | Bölümler | Ana sayfa; Projeler, Blog, Kaynaklar. Haberler yok, gerekirse sonra |
-| Görünüm | Koyu ve açık: cihazın ayarına uyar, düğmeyle değişir. Tasarım rehberindeki "yalnız koyu" kuralından bilerek ayrılır |
+| Görünüm | Koyu (antrasit) ve açık (krem): cihazın ayarına uyar, düğmeyle değişir. Saf siyah ve beyaz zemin yok. Tasarım rehberindeki "yalnız koyu" kuralından bilerek ayrılır |
 | Dil | Önce Türkçe. Adresler ve menüler İngilizce eklenebilecek biçimde kurulur |
 | Katılım | Şimdilik düğme yok; bir topluluk yeri açılınca eklenir |
 | Altyapı | Typeset 1.1 ve sonrası, Docker imajıyla Coolify'da; yazılar panelden |
