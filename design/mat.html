@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Republic of Makers</title>
+<style>
+@font-face { font-family: Bricolage; src: url(fonts/bricolage-latin-ext.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: Bricolage; src: url(fonts/bricolage-latin.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2190-2193; }
+
+/* One square of the mat is --u. Everything that lies on it is paper. */
+:root {
+  --u: 40px; --edge: 30px;
+  --mat: #1b4d41; --mat-edge: #153f35; --line: rgb(219 235 196 / .1); --bold: rgb(219 235 196 / .24);
+  --text: #eff4e4; --soft: #c3d5c0; --shade: rgb(4 22 17 / .42);
+  color-scheme: dark;
+}
+:root[data-side="light"] {
+  --mat: #cbdcc6; --mat-edge: #bcd0b8; --line: rgb(20 74 58 / .11); --bold: rgb(20 74 58 / .27);
+  --text: #12352b; --soft: #2f5447; --shade: rgb(20 58 45 / .3);
+  color-scheme: light;
+}
+:root { --paper: #f8f4e9; --ink: #16251f; --ink-soft: #47564f; --yellow: #f5c63a; --coral: #f07a58; --blue: #9ccbe6; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 3rem; }
+body {
+  margin: 0; color: var(--text); font: 400 1.0625rem/1.55 Bricolage, system-ui, sans-serif; overflow-x: clip;
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(var(--bold) 1px, transparent 1px), linear-gradient(90deg, var(--bold) 1px, transparent 1px),
+    linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: calc(var(--u) * 5) calc(var(--u) * 5), calc(var(--u) * 5) calc(var(--u) * 5), var(--u) var(--u), var(--u) var(--u);
+  background-position: var(--edge) var(--edge);
+}
+a { color: inherit; } h1, h2, h3, p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+[data-side="light"] :focus-visible { outline-color: #a3341a; }
+.skip { position: absolute; left: -99rem; z-index: 9; } .skip:focus { left: 3rem; top: 3rem; background: var(--paper); color: var(--ink); padding: .5rem 1rem; }
+
+/* Rulers: the top one stays, the left one measures how far down the page goes. */
+.ruler { position: fixed; inset: 0 0 auto 0; height: var(--edge); z-index: 5; background: var(--mat-edge); overflow: hidden; border-bottom: 1px solid var(--bold); }
+.ruler.down { position: absolute; inset: 0 auto 0 0; width: var(--edge); height: auto; z-index: 4; border: 0; border-right: 1px solid var(--bold); }
+.ruler svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ruler text { font-size: 11px; font-weight: 500; fill: var(--soft); }
+.ruler::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--coral); translate: var(--x, -9px) 0; }
+.ruler.down::after { inset: 0 0 auto 0; width: auto; height: 2px; translate: 0 var(--y, -9px); }
+
+.wrap { margin-left: var(--edge); padding-inline: var(--u); max-width: calc(var(--u) * 34); }
+header { padding-top: calc(var(--edge) + var(--u) * .5); }
+header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2rem; }
+.brand { font-weight: 700; font-size: 1.1875rem; text-decoration: none; margin-right: auto; padding-block: .625rem; }
+nav { display: flex; gap: 1.75rem; } nav a { text-decoration: none; font-weight: 500; padding-block: .625rem; }
+nav a:hover, .brand:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
+.flip { font: inherit; font-weight: 500; color: inherit; background: none; border: 0; padding: .625rem 0; cursor: pointer; display: flex; align-items: center; gap: .5rem; }
+.flip svg { transition: rotate .5s cubic-bezier(.2, .8, .2, 1); } .flip:hover svg { rotate: 180deg; }
+
+.hero { position: relative; padding-block: calc(var(--u) * 1.5) calc(var(--u) * 3); }
+.angles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; stroke: var(--bold); fill: none; }
+.angles text { stroke: none; fill: var(--soft); font-size: 13px; font-weight: 500; }
+h1 { position: relative; font-weight: 800; font-stretch: 75%; font-size: clamp(5.4rem, 25.4vw, 23.75rem); line-height: .8; letter-spacing: -.035em; color: var(--paper); user-select: none; margin-left: -.04em; }
+h1 .row { display: flex; align-items: baseline; }
+h1 .row + .row { margin-top: .06em; }
+h1 .l { display: block; rotate: var(--r); translate: var(--dx, 0) var(--dy, 0); text-shadow: 0 1px 0 rgb(0 0 0 / .18), 0 .02em .012em var(--shade), 0 .05em .07em var(--shade); }
+[data-side="light"] h1 .l { color: #fffdf5; }
+h1 .of { font-size: .34em; line-height: 1; align-self: flex-end; background: var(--coral); color: var(--ink); padding: .12em .3em .2em; margin: 0 .5em .28em .1em; letter-spacing: -.02em; box-shadow: 0 2px 3px var(--shade), 0 10px 16px var(--shade); rotate: -4deg; translate: var(--dx, 0) var(--dy, 0); }
+@media (hover: hover) { h1 .l, h1 .of { cursor: grab; } .held { cursor: grabbing !important; z-index: 3; position: relative; } }
+.intro { position: relative; display: flex; flex-wrap: wrap; gap: 1.5rem calc(var(--u) * 2); align-items: end; margin-top: calc(var(--u) * 1.5); }
+.intro p { font-size: 1.375rem; line-height: 1.4; max-width: 33rem; font-weight: 450; text-wrap: pretty; }
+.strip { display: inline-block; background: var(--yellow); color: var(--ink); font-weight: 700; font-size: 1.1875rem; text-decoration: none; padding: .75rem 2.25rem .75rem 1.25rem; clip-path: polygon(0 0, 100% 0, calc(100% - 1rem) 100%, 0 100%); transition: padding .25s cubic-bezier(.2, .8, .2, 1); }
+.strip:hover { padding-right: 3.25rem; }
+.lift { filter: drop-shadow(0 2px 1px var(--shade)) drop-shadow(0 9px 10px var(--shade)); }
+.tidy { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 6; font: inherit; font-weight: 700; color: var(--ink); background: var(--paper); border: 0; padding: .75rem 1.25rem; cursor: pointer; box-shadow: 0 2px 3px var(--shade), 0 10px 18px var(--shade); }
+
+h2 { font-weight: 800; font-stretch: 75%; font-size: clamp(3.25rem, 8vw, 6.5rem); line-height: .9; letter-spacing: -.03em; }
+section { padding-block: calc(var(--u) * 2); }
+#blog { overflow-x: clip; }
+
+/* Projects: each is a different thing cut from paper. */
+.table { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: calc(var(--u) * 1.5) var(--u); margin-top: calc(var(--u) * 1.25); align-items: start; }
+.table li { translate: var(--dx, 0) var(--dy, 0); rotate: var(--r, 0deg); transition: rotate .3s cubic-bezier(.2, .8, .2, 1); }
+.table li:hover { rotate: 0deg; }
+.piece { display: flex; flex-direction: column; color: var(--ink); text-decoration: none; padding: calc(var(--u) * .9); min-height: calc(var(--u) * 9); position: relative; -webkit-user-drag: none; }
+.piece h3 { font-weight: 800; font-stretch: 75%; font-size: clamp(2.75rem, 5vw, 4.25rem); line-height: .95; letter-spacing: -.03em; margin-top: auto; }
+.piece p { max-width: 31rem; margin-top: .75rem; } .piece small { font-size: 1rem; font-weight: 600; margin-top: .75rem; }
+.piece:hover h3 { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+.p-typeset { grid-column: 1 / 8; --r: -.8deg; } .p-typeset .piece { background: var(--paper); clip-path: polygon(0 0, calc(100% - 4rem) 0, 100% 4rem, 100% 100%, 0 100%); }
+.p-typeset .piece::after { content: ""; position: absolute; top: 0; right: 0; width: 4rem; height: 4rem; background: linear-gradient(45deg, #d9d2bf 50%, transparent 50%); }
+.demo { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.25rem; align-items: center; margin-bottom: 1.75rem; padding-right: 2.5rem; }
+.demo code { font: 500 .9375rem/1.7 ui-monospace, "DejaVu Sans Mono", monospace; white-space: pre; color: var(--ink-soft); }
+.demo b { display: block; font-size: 1.5rem; line-height: 1.15; } .demo i { font-style: normal; display: block; margin-top: .375rem; } .demo i strong { font-weight: 800; }
+.p-apeiron { grid-column: 8 / 13; --r: 1.3deg; margin-top: calc(var(--u) * 2); } .p-apeiron .piece { background: var(--blue); }
+.p-apeiron .piece::before, .p-apeiron .lift::before { content: ""; position: absolute; inset: 0; background: #7fb4d3; translate: 12px -12px; z-index: -1; }
+.p-apeiron .lift { position: relative; } .p-apeiron .lift::before { background: #6399ba; translate: 24px -24px; z-index: -2; } .p-apeiron .lift { isolation: isolate; }
+.p-interpres { grid-column: 1 / 6; --r: 1deg; } .p-interpres .piece { background: var(--yellow); padding-bottom: calc(var(--u) * 1.9); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.5rem), 5.5rem calc(100% - 2.5rem), 2.5rem 100%, 2.5rem calc(100% - 2.5rem), 0 calc(100% - 2.5rem)); }
+.say { font-weight: 700; font-size: 1.625rem; line-height: 1.25; margin-bottom: 1.75rem; } .say span { display: block; } .say span + span { margin-left: 2.5rem; color: #6b4d00; }
+.p-atlas { grid-column: 6 / 13; --r: -.6deg; margin-top: calc(var(--u) * 1); } .p-atlas .piece { padding-block: calc(var(--u) * 1.5); clip-path: polygon(0 1.5rem, 25% 0, 50% 1.5rem, 75% 0, 100% 1.5rem, 100% 100%, 75% calc(100% - 1.5rem), 50% 100%, 25% calc(100% - 1.5rem), 0 100%); background: linear-gradient(90deg, rgb(0 0 0 / .1) 25%, transparent 25% 50%, rgb(0 0 0 / .1) 50% 75%, transparent 75%), var(--coral); }
+.p-atlas svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgb(70 14 0 / .32); stroke-width: 1.5; } .p-atlas .piece > :not(svg) { position: relative; }
+
+/* Blog: a tape measure, a line for each day back from today. */
+.blog-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 2rem; }
+.blog-head p { font-size: 1.1875rem; max-width: 26rem; }
+.tape { position: relative; margin-top: calc(var(--u) * 1.25); height: 5.5rem; color: var(--ink); }
+.tape .band { position: absolute; inset: 0 calc(50% - 50vw - 60rem) 0 0; background: var(--yellow); overflow: hidden; }
+.tape::before { content: ""; position: absolute; left: -.625rem; top: -.5rem; bottom: -.875rem; width: .625rem; background: #8b949b; box-shadow: 0 3px 5px var(--shade); z-index: 1; }
+.tape svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .tape text { font-weight: 800; font-size: 22px; font-stretch: 75%; fill: var(--ink); } .tape line { stroke: var(--ink); stroke-width: 1.5; } .tape .red { fill: #b3260c; }
+.posts { position: relative; min-height: 11.5rem; }
+.posts li { position: absolute; left: calc(var(--day) / 36 * 100%); top: 0; width: calc(29% - 1rem); padding: 2.5rem 0 0 1rem; border-left: 2px solid var(--text); }
+.posts time { font-weight: 600; color: var(--soft); } .posts a { text-decoration: none; display: block; } .posts h3 { font-size: 1.5rem; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; margin-block: .25rem .5rem; text-wrap: balance; }
+.posts a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; } .posts p { color: var(--soft); }
+.more { display: inline-block; font-weight: 700; padding-block: .625rem; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+
+/* Resources: a notice with strips to tear off. */
+.notice { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); color: var(--ink); }
+.notice .body { background: var(--paper); padding: calc(var(--u) * 1); display: flex; flex-direction: column; gap: 1rem; } .notice .body p { max-width: 22rem; font-size: 1.1875rem; } .notice .more { margin-top: auto; align-self: start; }
+.tear li + li { margin-top: 3px; }
+.tear li:nth-child(3n) { margin-right: 14px; } .tear li:nth-child(3n + 1) { margin-right: 5px; }
+.tear li { transform-origin: 0 50%; transition: rotate .3s cubic-bezier(.2, .8, .2, 1), translate .3s cubic-bezier(.2, .8, .2, 1); }
+.tear li:hover { rotate: -1.4deg; translate: 8px 0; } .tear li:nth-child(even):hover { rotate: 1.4deg; }
+.tear a { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: .125rem 1.5rem; align-items: center; min-height: calc(var(--u) * 1.8); padding: .75rem 1.5rem; background: var(--paper); border-left: 2px dashed #a9a28d; text-decoration: none; }
+.tear strong { font-size: 1.375rem; line-height: 1.15; font-weight: 800; font-stretch: 85%; } .tear span { color: var(--ink-soft); line-height: 1.35; }
+.tear a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+
+footer { padding-block: calc(var(--u) * 2); } footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-weight: 600; } footer p { margin-right: auto; }
+
+@media (max-width: 900px) {
+  :root { --u: 28px; --edge: 22px; } .wrap { padding-inline: 18px; }
+  .ruler text { font-size: 9px; }
+  .table { grid-template-columns: minmax(0, 1fr); } .table li { grid-column: 1; margin-top: 0; } .p-apeiron { margin: 1rem 24px 0 0 !important; }
+  .piece { padding: 1.5rem; } .p-interpres .piece { padding-bottom: 4rem; } .p-atlas .piece { padding-block: 3rem; }
+  .angles, .tape { display: none; }
+  .posts { --d: 22px; min-height: calc(var(--d) * 36); margin-top: 2.5rem; }
+  .posts::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3.5rem; border-top: 10px solid #8b949b; box-shadow: 0 2px 3px var(--shade), 0 8px 12px var(--shade);
+    background: linear-gradient(var(--ink) 2px, transparent 2px) 100% -1px / 1.75rem calc(var(--d) * 5) repeat-y, linear-gradient(var(--ink) 1.5px, transparent 1.5px) 100% -1px / .875rem var(--d) repeat-y, var(--yellow); }
+  .posts li { left: 3.5rem; right: 0; top: calc(var(--day) * var(--d) + 9px); width: auto; border: 0; border-top: 2px solid var(--text); padding: .5rem 0 0 1rem; }
+  .posts h3 { font-size: 1.3125rem; }
+  .notice { grid-template-columns: minmax(0, 1fr); } .tear a { grid-template-columns: minmax(0, 1fr); border-left: 0; border-top: 2px dashed #a9a28d; padding: 1rem 1.5rem; } .tear li + li { margin-top: 0; } .tear li:nth-child(n) { margin-right: 0; } .notice .body { gap: .75rem; }
+}
+@media (max-width: 560px) { nav { order: 3; width: 100%; gap: 1.5rem; } .demo { grid-template-columns: 1fr; gap: .75rem; } .demo svg { rotate: 90deg; } .intro p { font-size: 1.1875rem; } .flip span { display: none; } .flip { padding-inline: .75rem; margin-right: -.75rem; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  h1 .l, h1 .of { animation: lay .55s cubic-bezier(.2, .9, .25, 1) backwards; animation-delay: calc(var(--i) * 38ms); }
+  @keyframes lay { from { opacity: 0; transform: translateY(-.12em) scale(1.06); } }
+  ::view-transition-old(root) { animation: none; } ::view-transition-new(root) { animation: turn .6s cubic-bezier(.6, 0, .2, 1); }
+  @keyframes turn { from { clip-path: polygon(0 0, 0 0, -60% 100%, -60% 100%); } to { clip-path: polygon(0 0, 160% 0, 100% 100%, -60% 100%); } }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+<script>
+  document.documentElement.dataset.side = new URLSearchParams(location.search).get("side") ?? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<div class="ruler" aria-hidden="true"><svg></svg></div>
+<div class="ruler down" aria-hidden="true"><svg></svg></div>
+<header><div class="wrap">
+  <a class="brand" href="#">romlab.dev</a>
+  <nav aria-label="Ana menü"><a href="#projeler">Projeler</a><a href="#blog">Blog</a><a href="#kaynaklar">Kaynaklar</a></nav>
+  <button class="flip" aria-label="Matı çevir: açık ve koyu yüz"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h16L2 18z" fill="currentColor"/><path d="M18 2v16H2z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Matı çevir</span></button>
+</div></header>
+<main id="main">
+  <div class="hero"><svg class="angles" aria-hidden="true"></svg><div class="wrap">
+    <h1 lang="en" aria-label="Republic of Makers"></h1>
+    <div class="intro">
+      <p>Donanım, yazılım ve aradaki her şeyi kendi elleriyle yapanlar için. Projeler, nasıl yapıldıklarını anlatan yazılar ve işe yarayan kaynaklar.</p>
+      <div class="lift"><a class="strip" href="#projeler">Projelere bak</a></div>
+    </div>
+  </div></div>
+
+  <section id="projeler"><div class="wrap">
+    <h2>Projeler</h2>
+    <ul class="table">
+      <li class="p-typeset"><div class="lift"><a class="piece" href="#">
+        <div class="demo" aria-hidden="true"><code>= Lehim
+Isı *önce* karta.</code><svg width="34" height="16" viewBox="0 0 34 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 8h31M24 1l7 7-7 7"/></svg><div><b>Lehim</b><i>Isı <strong>önce</strong> karta.</i></div></div>
+        <h3>Typeset</h3><p>Typst ile yazılmış sayfalardan hızlı ve erişilebilir siteler üreten komut satırı aracı. Bu site de onunla yapılıyor.</p><small>Rust</small></a></div></li>
+      <li class="p-apeiron"><div class="lift"><a class="piece" href="#"><h3>Apeiron</h3><p>Sürüm denetimi, arşivleme, yedekleme ve eşitlemeyi tek çekirdekte birleştiren veri motoru.</p><small>Rust</small></a></div></li>
+      <li class="p-interpres"><div class="lift"><a class="piece" href="#"><div class="say" aria-hidden="true"><span>Elinde ne var?</span><span lang="en">What have you got?</span></div><h3>Interpres</h3><p>Büyük belgeleri biçimini bozmadan, ekrandaki yazıyı ve konuşmayı canlı çeviren masaüstü aracı.</p><small>Rust</small></a></div></li>
+      <li class="p-atlas"><div class="lift"><a class="piece" href="#"><svg viewBox="0 0 700 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M470 60c70-30 190-10 200 60s-60 120-140 110-150-130-60-170z"/><path d="M490 84c54-22 142-8 150 44s-48 88-106 80-110-96-44-124z"/><path d="M512 106c36-14 94-4 98 30s-34 56-70 50-70-62-28-80z"/><path d="M534 126c18-6 44 0 44 16s-18 26-34 22-28-32-10-38z"/><path d="M400 20c-60 60-20 150 40 210s200 70 280 30"/><path d="M350 0c-60 90-20 200 60 262s220 80 310 40"/><path d="M-20 90c80-50 160-30 190 10s90 30 120-20 20-70 30-90"/><path d="M-20 50c70-40 150-30 190 0s60 10 70-20 0-30 5-40"/></svg><h3>Atlas</h3><p>Bilgiyi haritalayan atlaslar: her biri ayrı bir site olarak çalışan, sürekli büyüyen bir koleksiyon.</p><small>HTML</small></a></div></li>
+    </ul>
+  </div></section>
+
+  <section id="blog"><div class="wrap">
+    <div class="blog-head"><h2>Blog</h2><p>Metre bugünden geriye gider, her çizgi bir gün. <a class="more" href="#">Bütün yazılar</a></p></div>
+    <div class="tape"><div class="band" aria-hidden="true"></div><svg class="across" aria-hidden="true"></svg></div>
+    <ol class="posts">
+      <li style="--day: 2"><a href="#"><time datetime="2026-12-20">20 Aralık</time><h3>Örnek yazı: Kesim matından bir site</h3><p>Kâğıtlar neden kayıyor, cetvel neyi ölçüyor.</p></a></li>
+      <li style="--day: 14"><a href="#"><time datetime="2026-12-08">8 Aralık</time><h3>Örnek yazı: İlk kartı lehimlerken yapılan beş hata</h3><p>Soğuk lehimden ters takılan diyota.</p></a></li>
+      <li style="--day: 25"><a href="#"><time datetime="2026-11-27">27 Kasım</time><h3>Örnek yazı: Evdeki sunucuda bir yıl</h3><p>Ne bozuldu, ne kaldı, elektrik faturası ne dedi.</p></a></li>
+    </ol>
+  </div></section>
+
+  <section id="kaynaklar"><div class="wrap"><div class="notice lift">
+    <div class="body"><h2>Kaynaklar</h2><p>İşe yaradığını bildiklerimiz. Birini koparıp al.</p><a class="more" href="#">Bütün kaynaklar</a></div>
+    <ul class="tear">
+      <li><a href="https://www.kicad.org/"><strong>KiCad</strong><span>Şema ve devre kartı çizmek için, açık kaynak.</span></a></li>
+      <li><a href="https://ngspice.sourceforge.io/"><strong>ngspice</strong><span>Devreyi kurmadan önce bilgisayarda denemek için.</span></a></li>
+      <li><a href="https://docs.rust-embedded.org/book/"><strong>Embedded Rust Book</strong><span>Mikrodenetleyicide Rust'a başlangıç. İngilizce.</span></a></li>
+      <li><a href="https://developer.mozilla.org/"><strong>MDN</strong><span>Web'in bütün parçalarının başvuru kitabı.</span></a></li>
+      <li><a href="https://typst.app/docs/"><strong>Typst belgeleri</strong><span>Bu sitedeki yazıların yazıldığı dil.</span></a></li>
+      <li><a href="https://coolify.io/docs/"><strong>Coolify</strong><span>Kendi sunucunda site yayımlamak için.</span></a></li>
+    </ul>
+  </div></div></section>
+</main>
+<footer><div class="wrap"><p>Republic of Makers</p><a href="#">RSS</a><a href="#">GitHub</a></div></footer>
+<button class="tidy" hidden>Masayı topla</button>
+<script>
+  const $ = (s) => document.querySelector(s), root = document.documentElement;
+  // The headline: every letter is a piece of its own.
+  const tilt = [-1.6, 1.1, -.7, 1.8, -1.2, .6, 2.2, -1.5, 1.4, -1.9, .9, -1.1, 1.7, -.8]; let n = 0;
+  const letters = (word) => [...word].map((c) => `<span class="l" style="--r:${tilt[n % 14]}deg;--i:${n++}">${c}</span>`).join("");
+  $("h1").innerHTML = `<span class="row" aria-hidden="true">${letters("Republic")}</span><span class="row" aria-hidden="true"><span class="of" style="--i:${n++}">of</span>${letters("Makers")}</span>`;
+
+  // Rulers, the angle guide and the tape are drawn to the size of the page.
+  function draw() {
+    const css = getComputedStyle(root), u = parseFloat(css.getPropertyValue("--u")), e = parseFloat(css.getPropertyValue("--edge")), across = innerWidth, down = document.body.scrollHeight;
+    const mark = (len, flat) => { let out = ""; for (let i = 0, p = e; p < len; i++, p += u / 5) { const h = i % 25 ? (i % 5 ? 4 : 8) : 12; out += flat ? `M${p} ${e}v-${h}` : `M${e} ${p}h-${h}`; } return `<path d="${out}" stroke="var(--soft)" fill="none"/>`; };
+    let a = mark(across, true), b = mark(down, false);
+    for (let i = 5; e + i * u < across; i += 5) a += `<text x="${e + i * u - 4}" y="${e * .5}" text-anchor="end">${i}</text>`;
+    for (let i = 5; e + i * u < down; i += 5) b += `<text x="${e * .42}" y="${e + i * u - 4}" text-anchor="middle">${i}</text>`;
+    $(".ruler svg").innerHTML = a; $(".ruler.down svg").innerHTML = b;
+    const box = $(".hero").getBoundingClientRect(), top = box.top + scrollY, x = e + Math.floor((across - e) / u - 1) * u, y = Math.ceil((top + box.height - e) / u - 1) * u + e - top, r = u * 7;
+    $(".angles").innerHTML = [30, 45, 60].map((d) => { const c = Math.cos(d * Math.PI / 180), s = Math.sin(d * Math.PI / 180); return `<path d="M${x} ${y}L${x - 3000 * c} ${y - 3000 * s}"/><text x="${x - (r + 8) * c - 26}" y="${y - (r + 8) * s}">${d}°</text>`; }).join("") + `<path d="M${x - r} ${y}A${r} ${r} 0 0 1 ${x} ${y - r}"/>`;
+    const w = $(".tape").clientWidth, far = across; let t = "";
+    for (let d = 1; w && d / 36 * w < far; d++) { const p = d / 36 * w; t += `<line x1="${p}" x2="${p}" y1="88" y2="${88 - (d % 5 ? 20 : 40)}"/>`; if (d % 5 === 0) t += `<text x="${p + 7}" y="64"${d % 10 ? "" : ' class="red"'}>${d}</text>`; }
+    $(".tape .across").innerHTML = t + `<text x="14" y="34">Bugün</text>`;
+  }
+  draw(); document.fonts.ready.then(draw); addEventListener("resize", draw);
+  addEventListener("pointermove", (e) => { root.style.setProperty("--x", e.clientX + "px"); root.style.setProperty("--y", e.pageY + "px"); }, { passive: true });
+
+  // Pieces can be pushed around the mat with a mouse; a push is not a click.
+  const tidy = $(".tidy"); let moved = false;
+  for (const it of document.querySelectorAll("h1 .l, h1 .of, .table li")) {
+    it.addEventListener("dragstart", (e) => e.preventDefault());
+    it.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch" || e.button) return;
+      const x = e.clientX - (it.x ?? 0), y = e.clientY - (it.y ?? 0), sx = e.clientX, sy = e.clientY; moved = false;
+      const move = (e) => { if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) < 6) return; moved = true; it.classList.add("held"); it.x = e.clientX - x; it.y = e.clientY - y; it.style.setProperty("--dx", it.x + "px"); it.style.setProperty("--dy", it.y + "px"); tidy.hidden = false; };
+      const up = () => { removeEventListener("pointermove", move); it.classList.remove("held"); };
+      addEventListener("pointermove", move); addEventListener("pointerup", up, { once: true });
+    });
+    it.addEventListener("click", (e) => { if (moved) { e.preventDefault(); moved = false; } });
+  }
+  tidy.onclick = () => { for (const it of document.querySelectorAll("h1 .l, h1 .of, .table li")) { it.x = it.y = 0; it.style.removeProperty("--dx"); it.style.removeProperty("--dy"); } tidy.hidden = true; };
+  $(".flip").onclick = () => { const go = () => { root.dataset.side = root.dataset.side === "dark" ? "light" : "dark"; }; document.startViewTransition ? document.startViewTransition(go) : go(); };
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # romlab.dev — site planı
 
-Durum: taslak, onay bekliyor (22.12.2026). Ana sayfanın taslağı: [design/home.html](design/home.html).
+Durum: taslak, onay bekliyor (22.12.2026). Ana sayfanın iki taslağı var: yenisi [design/mat.html](design/mat.html) (kesim matı), eskisi [design/home.html](design/home.html) (bellek haritası). Aşağıdaki "Tasarım" bölümü eskisini anlatır; seçilen taslağa göre yazılacak.
 
 ## Amaç
 
