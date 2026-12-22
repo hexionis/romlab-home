@@ -1,6 +1,6 @@
 # romlab.dev — site planı
 
-Durum (22.12.2026): kesim matı tasarımı onaylandı; iskelet, tema ve sayfalar kuruldu. İlk yazı (Typeset tanıtımı) yayına hazır; sırada sunucu kurulumu var. Onaylanan taslak: [design/mat.html](design/mat.html); önceki deneme: [design/home.html](design/home.html).
+Durum (22.12.2026): kesim matı tasarımı onaylandı; iskelet, tema ve sayfalar kuruldu. Site 22.12.2026'da ilk yazısıyla (Typeset tanıtımı) yayına girdi; sırada panelin sunucuya kurulması var. Onaylanan taslak: [design/mat.html](design/mat.html); önceki deneme: [design/home.html](design/home.html).
 
 ## Amaç
 
