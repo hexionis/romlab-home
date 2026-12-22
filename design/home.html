@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Republic of Makers</title>
+<style>
+@font-face { font-family: Inter; src: url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: Inter; src: url(fonts/inter-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2190-2193; }
+@font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root {
+  --bg: #0a0a0a; --surface: #18181b; --hover: #1f1f23; --border: #27272a; --strong: #52525b;
+  --text: #ededed; --muted: #a1a1aa; --link: #a78bfa; --accent: #7c3aed; --accent-hover: #6d28d9;
+  --new: #f97316; --new-text: #fdba74; --cell: #1c1c20;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #fafafa; --surface: #ffffff; --hover: #f4f4f5; --border: #e4e4e7; --strong: #a1a1aa;
+  --text: #18181b; --muted: #52525b; --link: #6d28d9; --accent: #7c3aed; --accent-hover: #6d28d9;
+  --new: #ea580c; --new-text: #9a3412; --cell: #ececef;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.7 Inter, system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+.wrap { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .8125rem; font-variant-ligatures: none; }
+.skip { position: absolute; left: -99rem; } .skip:focus { left: 1rem; top: 1rem; }
+
+header { border-bottom: 1px solid var(--border); }
+header .wrap { display: flex; align-items: center; gap: 2rem; min-height: 4.25rem; }
+.brand { font-weight: 650; letter-spacing: -.02em; margin-right: auto; white-space: nowrap; }
+nav ul { display: flex; gap: 1.75rem; }
+nav a { color: var(--muted); font-size: .9375rem; padding-block: .75rem; transition: color .15s; }
+nav a:hover { color: var(--text); }
+.theme { width: 2.75rem; height: 2.75rem; margin-right: -.75rem; display: grid; place-items: center; background: none; border: 0; color: var(--muted); cursor: pointer; }
+.theme:hover { color: var(--text); }
+
+.hero { padding-block: clamp(3.5rem, 9vw, 7rem) clamp(3.5rem, 8vw, 6rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+h1 { font-size: clamp(2.75rem, 6.2vw, 5rem); line-height: 1; letter-spacing: -.045em; font-weight: 650; text-wrap: balance; }
+.lead { margin-top: 1.5rem; max-width: 30rem; font-size: 1.125rem; color: var(--muted); text-wrap: pretty; }
+.go { margin-top: 2.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.button { background: var(--accent); color: #fff; border-radius: 8px; padding: .6875rem 1.25rem; font-weight: 550; transition: background .15s; }
+.button:hover { background: var(--accent-hover); }
+.plain { color: var(--link); font-weight: 500; padding-block: .6875rem; }
+.plain:hover { text-decoration: underline; text-underline-offset: .25em; }
+
+/* The memory: a cell for each thing the site has, in the order it was made. */
+.memory { margin: 0; }
+.rows { display: grid; gap: 4px; }
+.rows > li { display: grid; grid-template-columns: 2.5rem 1fr; align-items: center; }
+.rows .at { color: var(--muted); font-size: .75rem; }
+.cells { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; }
+.cells > * { aspect-ratio: 1; border-radius: 3px; background: var(--cell); position: relative; }
+.cells a { transition: transform .15s; }
+.cells a.project { background: var(--accent); }
+.cells a.post { background: repeating-linear-gradient(135deg, var(--link) 0 2px, transparent 2px 5px), var(--cell); }
+.cells a.resource { background: radial-gradient(circle, var(--link) 0 28%, transparent 30%), var(--cell); }
+.cells a.newest { background: var(--new); }
+.cells a:hover, .cells a.lit { transform: scale(1.35); z-index: 1; outline: 2px solid var(--text); outline-offset: 1px; }
+.rows > li.region { margin-top: .75rem; }
+.readout { margin-top: 1.25rem; margin-left: 2.5rem; min-height: 1.7em; color: var(--muted); }
+.readout b { color: var(--text); font-weight: 500; }
+.key { margin: .5rem 0 0 2.5rem; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .875rem; color: var(--muted); }
+.key li { display: flex; align-items: center; gap: .5rem; }
+.key .cells { display: block; } .key i { display: block; width: 12px; height: 12px; border-radius: 3px; }
+.key .project { background: var(--accent); }
+.key .post { background: repeating-linear-gradient(135deg, var(--link) 0 2px, transparent 2px 5px), var(--cell); }
+.key .resource { background: radial-gradient(circle, var(--link) 0 32%, transparent 34%), var(--cell); }
+.key .newest { background: var(--new); }
+
+section { border-top: 1px solid var(--border); padding-block: clamp(3rem, 7vw, 5.5rem); }
+h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); letter-spacing: -.035em; line-height: 1.1; font-weight: 620; }
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+
+.projects a { display: grid; grid-template-columns: 3.5rem minmax(0, 15rem) minmax(0, 1fr) auto; gap: 1.5rem; align-items: baseline; padding-block: 1.375rem; border-top: 1px solid var(--border); transition: background .15s; }
+.projects li:last-child a { border-bottom: 1px solid var(--border); }
+.projects a:hover, .projects a.lit { background: var(--hover); box-shadow: -1rem 0 var(--hover), 1rem 0 var(--hover); }
+.projects h3 { font-size: 1.5rem; letter-spacing: -.025em; font-weight: 600; line-height: 1.25; }
+.projects p { color: var(--muted); max-width: 36rem; }
+.at { color: var(--muted); } .at time { margin-left: .5rem; }
+.lang { color: var(--muted); white-space: nowrap; }
+.fresh .at, .fresh .lang { color: var(--new-text); }
+
+.blog { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem clamp(2rem, 6vw, 5rem); }
+.blog .side p { margin-top: 1rem; color: var(--muted); max-width: 22rem; }
+.blog .side .plain { display: inline-block; margin-top: .75rem; }
+.posts li + li { margin-top: 2.25rem; }
+.posts h3 { font-size: 1.375rem; line-height: 1.3; letter-spacing: -.02em; font-weight: 600; margin-block: .25rem .375rem; }
+.posts a:hover h3, .posts a.lit h3 { color: var(--link); }
+.posts a { display: block; } .posts p { color: var(--muted); max-width: 40rem; }
+
+.shelves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem clamp(1.5rem, 4vw, 3.5rem); }
+.shelves h3 { font-size: 1.0625rem; font-weight: 600; margin-bottom: 1rem; }
+.shelves li + li { margin-top: 1.125rem; }
+.shelves a { display: block; }
+.shelves strong { font-weight: 500; color: var(--link); }
+.shelves a:hover strong, .shelves a.lit strong { text-decoration: underline; text-underline-offset: .25em; }
+.shelves span { display: block; font-size: .9375rem; line-height: 1.55; color: var(--muted); }
+
+footer { border-top: 1px solid var(--border); padding-block: 2.5rem 3rem; color: var(--muted); font-size: .9375rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; }
+footer ul { display: flex; gap: 1.5rem; } footer a:hover { color: var(--text); }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .blog, .shelves { grid-template-columns: minmax(0, 1fr); }
+  .projects a { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; }
+  .projects .at { display: none; } .projects p { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 640px) {
+  header .wrap { gap: .25rem 1rem; flex-wrap: wrap; padding-top: .25rem; }
+  nav { order: 3; width: 100%; } nav ul { gap: 1.5rem; }
+  .theme { margin-right: -.75rem; }
+  .cells, .rows { gap: 3px; } .rows > li { grid-template-columns: 2.25rem 1fr; }
+  .readout, .key { margin-left: 2.25rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Written one after the other, once: empty, a flash, then what it is. */
+  .cells a { animation: write .3s steps(1) backwards; animation-delay: calc(var(--i) * 55ms + .15s); }
+  @keyframes write { 0% { background: var(--cell); } 40% { background: var(--text); } }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script>
+  const saved = new URLSearchParams(location.search).get("theme");
+  document.documentElement.dataset.theme = saved ?? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header><div class="wrap">
+  <a class="brand" href="#">Republic of Makers</a>
+  <nav aria-label="Ana menü"><ul><li><a href="#projeler">Projeler</a></li><li><a href="#blog">Blog</a></li><li><a href="#kaynaklar">Kaynaklar</a></li></ul></nav>
+  <button class="theme" aria-label="Açık ve koyu görünüm arasında geç"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 2a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</div></header>
+<main id="main">
+  <div class="wrap hero">
+    <div>
+      <h1>Yapanların cumhuriyeti</h1>
+      <p class="lead">Donanım, yazılım ve aradaki her şeyi kendi elleriyle yapanlar için. Projeler, nasıl yapıldıklarını anlatan yazılar ve işe yarayan kaynaklar.</p>
+      <div class="go"><a class="button" href="#projeler">Projelere bak</a><a class="plain" href="#blog">Blogu oku</a></div>
+    </div>
+    <figure class="memory" aria-label="Sitede olanların haritası">
+      <ol class="rows" aria-hidden="true"></ol>
+      <p class="readout mono" aria-hidden="true"></p>
+      <ul class="key"><li><i class="project"></i>Proje</li><li><i class="post"></i>Yazı</li><li><i class="resource"></i>Kaynak</li><li><i class="newest"></i>En yeni</li></ul>
+    </figure>
+  </div>
+
+  <section id="projeler"><div class="wrap">
+    <div class="head"><h2>Projeler</h2><a class="plain" href="#">Tümü</a></div>
+    <ul class="projects">
+      <li><a data-at="03" class="project" href="#"><span class="at mono">0x03</span><h3>Typeset</h3><p>Typst ile yazılmış sayfalardan hızlı ve erişilebilir siteler üreten komut satırı aracı. Bu site de onunla yapılıyor.</p><span class="lang mono">Rust</span></a></li>
+      <li><a data-at="02" class="project" href="#"><span class="at mono">0x02</span><h3>Apeiron</h3><p>Sürüm denetimi, arşivleme, yedekleme ve eşitlemeyi tek çekirdekte birleştiren veri motoru.</p><span class="lang mono">Rust</span></a></li>
+      <li><a data-at="01" class="project" href="#"><span class="at mono">0x01</span><h3>Interpres</h3><p>Büyük belgeleri biçimini bozmadan, ekrandaki yazıyı ve konuşmayı canlı çeviren masaüstü aracı.</p><span class="lang mono">Rust</span></a></li>
+      <li><a data-at="00" class="project" href="#"><span class="at mono">0x00</span><h3>Atlas</h3><p>Bilgiyi haritalayan atlaslar: her biri ayrı bir site olarak çalışan, sürekli büyüyen bir koleksiyon.</p><span class="lang mono">HTML</span></a></li>
+    </ul>
+  </div></section>
+
+  <section id="blog"><div class="wrap blog">
+    <div class="side"><h2>Blog</h2><p>Uzun anlatımlar, yapım günlükleri, işe yaramayan denemeler.</p><a class="plain" href="#">Bütün yazılar</a></div>
+    <ol class="posts">
+      <li><a data-at="32" class="post fresh" href="#"><span class="at mono">0x32<time datetime="2026-12-20">20 Aralık 2026</time>, en yeni</span><h3>Örnek yazı: Bir siteyi bellek haritası gibi çizmek</h3><p>Ana sayfadaki haritanın nasıl kurulduğu ve hücrelerin neden bu sırada durduğu.</p></a></li>
+      <li><a data-at="31" class="post" href="#"><span class="at mono">0x31<time datetime="2026-12-08">8 Aralık 2026</time></span><h3>Örnek yazı: İlk kartı lehimlerken yapılan beş hata</h3><p>Soğuk lehimden ters takılan diyota, hepsi fotoğraflı.</p></a></li>
+      <li><a data-at="30" class="post" href="#"><span class="at mono">0x30<time datetime="2026-11-27">27 Kasım 2026</time></span><h3>Örnek yazı: Evdeki sunucuda bir yıl</h3><p>Ne bozuldu, ne kaldı, elektrik faturası ne dedi.</p></a></li>
+    </ol>
+  </div></section>
+
+  <section id="kaynaklar"><div class="wrap">
+    <div class="head"><h2>Kaynaklar</h2><a class="plain" href="#">Tümü</a></div>
+    <div class="shelves">
+      <div><h3>Donanım</h3><ul>
+        <li><a data-at="60" class="resource" href="https://www.kicad.org/"><strong>KiCad</strong><span>Şema ve devre kartı çizmek için ücretsiz, açık kaynak program.</span></a></li>
+        <li><a data-at="61" class="resource" href="https://ngspice.sourceforge.io/"><strong>ngspice</strong><span>Devreyi kurmadan önce bilgisayarda denemek için.</span></a></li></ul></div>
+      <div><h3>Yazılım</h3><ul>
+        <li><a data-at="62" class="resource" href="https://docs.rust-embedded.org/book/"><strong>The Embedded Rust Book</strong><span>Mikrodenetleyicide Rust'a başlangıç. İngilizce.</span></a></li>
+        <li><a data-at="63" class="resource" href="https://developer.mozilla.org/"><strong>MDN</strong><span>Web'in bütün parçalarının başvuru kitabı.</span></a></li></ul></div>
+      <div><h3>Yazı ve yayın</h3><ul>
+        <li><a data-at="64" class="resource" href="https://typst.app/docs/"><strong>Typst belgeleri</strong><span>Bu sitedeki yazıların yazıldığı dil.</span></a></li>
+        <li><a data-at="65" class="resource" href="https://coolify.io/docs/"><strong>Coolify</strong><span>Kendi sunucunda site ve uygulama yayımlamak için.</span></a></li></ul></div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap"><p>Republic of Makers, romlab.dev</p><ul><li><a href="#">RSS</a></li><li><a href="#">GitHub</a></li></ul></div></footer>
+<script>
+  // In the real site the templates write the cells; no script is needed to see them.
+  const things = new Map([...document.querySelectorAll("[data-at]")].map((it) => [parseInt(it.dataset.at, 16), it]));
+  const readout = document.querySelector(".readout");
+  const rest = () => { readout.textContent = `${things.size} hücre dolu, ${128 - things.size} hücre yapılmayı bekliyor.`; };
+  const hex = (n) => "0x" + n.toString(16).toUpperCase().padStart(2, "0");
+  let i = 0;
+  for (let row = 0; row < 8; row++) {
+    const line = document.createElement("li");
+    if (row === 3 || row === 6) line.className = "region";
+    line.innerHTML = `<span class="at mono">${hex(row * 16)}</span><div class="cells"></div>`;
+    for (let col = 0; col < 16; col++) {
+      const at = row * 16 + col, thing = things.get(at);
+      const cell = document.createElement(thing ? "a" : "span");
+      if (thing) {
+        cell.href = thing.getAttribute("href"); cell.tabIndex = -1; cell.style.setProperty("--i", i++);
+        cell.className = thing.classList.contains("fresh") ? "newest" : thing.classList[0];
+        const title = thing.querySelector("h3, strong").textContent;
+        const on = () => { thing.classList.add("lit"); cell.classList.add("lit"); readout.innerHTML = `${hex(at)} <b></b>`; readout.lastChild.textContent = title; };
+        const off = () => { thing.classList.remove("lit"); cell.classList.remove("lit"); rest(); };
+        for (const it of [thing, cell]) { it.addEventListener("pointerenter", on); it.addEventListener("pointerleave", off); }
+      }
+      line.lastChild.append(cell);
+    }
+    document.querySelector(".rows").append(line);
+  }
+  rest();
+  document.querySelector(".theme").onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark"; };
+</script>
+</body>
+</html>
