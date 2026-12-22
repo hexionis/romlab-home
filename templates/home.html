@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+{% set words = site.title | split(" ") | list %}
+<div class="hero"><svg class="angles" aria-hidden="true"></svg><div class="wrap">
+<h1 class="cut" lang="en"><span class="sr">{{ site.title }}</span>
+<span class="row" aria-hidden="true" data-pagefind-ignore>{{ m.letters(words[0]) }}</span>
+<span class="row" aria-hidden="true" data-pagefind-ignore><span class="of" style="--i:8">{{ words[1] }}</span>{{ m.letters(words[2], 9) }}</span></h1>
+<div class="intro"><p>{{ page.summary }}</p><div class="lift"><a class="strip" href="#projeler">{{ t("to_projects") }}</a></div></div>
+</div></div>
+
+<section id="projeler" data-pagefind-ignore><div class="wrap">
+<h2>Projeler</h2>
+<ul class="table">{% for p in pages(collection="projeler", limit=4) %}{{ m.piece(p) }}{% endfor %}</ul>
+{% if collections.projeler | length > 4 %}<p><a class="more" href="{{ url('/projeler/') }}">{{ t("all_projects") }}</a></p>
+{% endif %}</div></section>
+
+{% set posts = pages(collection="blog", limit=3) %}{% if posts %}<section id="blog" data-pagefind-ignore><div class="wrap">
+<div class="blog-head"><h2>Blog</h2><p><span class="scale" data-week="{{ t('tape_week') }}" data-month="{{ t('tape_month') }}">{{ t("tape") }}</span> <a class="more" href="{{ url('/blog/') }}">{{ t("all_posts") }}</a></p></div>
+<div class="measured"><div class="tape" aria-hidden="true" data-today="{{ t('today') }}"><div class="band"></div><svg></svg></div>
+<ol class="posts">
+{% for p in posts %}<li><a href="{{ p.url }}"><time datetime="{{ p.date }}">{{ p.date | date(t("date")) }}</time><h3>{{ p.title }}</h3><p>{{ p.summary }}</p></a></li>
+{% endfor %}</ol></div>
+</div></section>
+
+{% endif %}<section id="kaynaklar" data-pagefind-ignore><div class="wrap"><div class="notice lift">
+<div class="body"><h2>Kaynaklar</h2><p>İşe yaradığını bildiklerimiz. Birini koparıp al.</p><a class="more" href="{{ url('/kaynaklar/') }}">{{ t("all_resources") }}</a></div>
+<ul class="tear">{% for topic in data.kaynaklar.topics %}{% for it in topic.links if it.home %}{{ m.strip(it) }}{% endfor %}{% endfor %}</ul>
+</div></div></section>
+{% endblock %}

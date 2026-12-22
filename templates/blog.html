@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+{% set shown = paginator.pages if paginator else collection.pages %}
+<div class="wrap page-head"><h1>{{ page.title }}</h1>{% if not shown %}<p>{{ t("no_posts") }}</p>{% endif %}</div>
+<div class="wrap"><ol class="list">{% for p in shown %}{{ m.post(p) }}{% endfor %}</ol>
+{% include "partials/pagination.html" %}</div>
+{% endblock %}

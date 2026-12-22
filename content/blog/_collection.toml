@@ -1,0 +1,11 @@
+title = "Blog"
+sort_by = "date"
+paginate = 12
+feed = true
+template = "blog.html"
+
+[schema]
+title = { type = "string", required = true, max = 90, label = "Başlık" }
+date = { type = "datetime", required = true, label = "Tarih" }
+summary = { type = "string", required = true, max = 200, label = "Özet" }
+project = { type = "ref", to = "collection:projeler", label = "İlgili proje" }

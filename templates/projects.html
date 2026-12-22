@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+<div class="wrap page-head"><h1>{{ page.title }}</h1></div>
+<div class="wrap"><ul class="table">{% for p in collection.pages %}{{ m.piece(p, 2) }}{% endfor %}</ul></div>
+{% endblock %}

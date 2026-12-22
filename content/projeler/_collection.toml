@@ -1,0 +1,16 @@
+title = "Projeler"
+sort_by = "date"
+template = "projects.html"
+
+[schema]
+strict = true
+title = { type = "string", required = true, max = 30, label = "Projenin adı" }
+date = { type = "date", required = true, label = "Başlangıç tarihi" }
+summary = { type = "string", required = true, max = 160, label = "Tek cümleyle ne olduğu" }
+field = { type = "enum", values = ["yazılım", "donanım", "web"], default = "yazılım", label = "Alan" }
+status = { type = "enum", values = ["fikir", "sürüyor", "yayında", "durdu"], default = "sürüyor", label = "Durum" }
+made_with = { type = "string", required = true, max = 24, label = "Dil ya da malzeme" }
+source = { type = "url", label = "Kaynak kodu" }
+site = { type = "url", label = "Kendi sitesi" }
+shape = { type = "enum", values = ["sayfa", "deste", "balon", "harita"], default = "sayfa", label = "Kâğıdın şekli" }
+example = { type = "list", items = "string", max = 2, label = "Kâğıttaki örnek: önce, sonra" }

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title and page.url != home %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<script src="{{ url('/side.js') }}"></script>
+<link rel="icon" href="{{ url('/favicon.svg') }}" type="image/svg+xml">
+<link rel="preload" href="{{ asset('fonts/bricolage-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ asset('css/main.css') }}">
+{{ script('js/mat.ts') }}
+{% include "typeset/head.html" %}{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">{{ t("skip") }}</a>
+<div class="ruler" aria-hidden="true"><svg></svg></div>
+<div class="ruler down" aria-hidden="true"><svg></svg></div>
+{% include "partials/header.html" %}
+<main id="main" data-pagefind-body>
+{% block main %}{% endblock %}
+</main>
+{% include "partials/footer.html" %}
+<button class="tidy" type="button" hidden>{{ t("tidy") }}</button>
+</body>
+</html>

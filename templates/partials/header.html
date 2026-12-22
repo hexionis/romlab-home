@@ -1,0 +1,8 @@
+<header class="top"><div class="wrap">
+<a class="brand" href="{{ home }}">romlab.dev</a>
+<nav aria-label="{{ t('menu') }}">
+{% for item in site.menus.main | default([]) %}<a href="{{ url(item.url) }}"{% if item.current %} aria-current="page"{% elif item.active %} aria-current="true"{% endif %}>{{ item.title }}</a>
+{% endfor %}</nav>
+<div class="find">{% include "typeset/search.html" %}</div>
+<button class="flip" type="button" aria-label="{{ t('flip_label') }}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h16L2 18z" fill="currentColor"/><path d="M18 2v16H2z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>{{ t("flip") }}</span></button>
+</div></header>

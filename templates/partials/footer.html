@@ -1,0 +1,4 @@
+<footer class="end"><div class="wrap"><p>{{ site.title }}</p>
+{% for feed in feeds if feed.format == "atom" %}<a href="{{ feed.url }}">{{ t("feed") }}</a>
+{% else %}<a href="{{ url('/blog/atom.xml') }}">{{ t("feed") }}</a>
+{% endfor %}<a href="{{ site.extra.github }}">GitHub</a></div></footer>

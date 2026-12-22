@@ -1,0 +1,2 @@
+{% if paginator and paginator.total > 1 %}<nav class="pager">{% if paginator.previous %}<a class="more" href="{{ paginator.previous }}" rel="prev">{{ t("newer") }}</a>{% endif %}<span>{{ t("page_of", n=paginator.number, total=paginator.total) }}</span>{% if paginator.next %}<a class="more" href="{{ paginator.next }}" rel="next">{{ t("older") }}</a>{% endif %}</nav>
+{% endif %}

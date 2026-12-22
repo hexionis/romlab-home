@@ -1,0 +1,17 @@
+{#- A word cut from paper, a piece for each letter. -#}
+{% macro letters(word, start=0) %}{% set tilt = [-1.6, 1.1, -0.7, 1.8, -1.2, 0.6, 2.2, -1.5, 1.4, -1.9, 0.9, -1.1, 1.7, -0.8] %}{% for c in word | list %}{% set i = start + loop.index0 %}<span class="l" style="--r:{{ tilt[i % 14] }}deg;--i:{{ i }}">{{ c }}</span>{% endfor %}{% endmacro %}
+
+{#- A project: a piece of paper in its own shape. -#}
+{% macro piece(p, level=3) %}{% set f = p.frontmatter %}{% set example = f.example or [] %}
+<li class="shape-{{ {'sayfa': 'sheet', 'deste': 'stack', 'balon': 'bubble', 'harita': 'map'}[f.shape] }}"><div class="lift"><a class="piece" href="{{ p.url }}">
+{% if f.shape == "harita" %}<svg viewBox="0 0 700 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M470 60c70-30 190-10 200 60s-60 120-140 110-150-130-60-170z"/><path d="M490 84c54-22 142-8 150 44s-48 88-106 80-110-96-44-124z"/><path d="M512 106c36-14 94-4 98 30s-34 56-70 50-70-62-28-80z"/><path d="M534 126c18-6 44 0 44 16s-18 26-34 22-28-32-10-38z"/><path d="M400 20c-60 60-20 150 40 210s200 70 280 30"/><path d="M350 0c-60 90-20 200 60 262s220 80 310 40"/><path d="M-20 90c80-50 160-30 190 10s90 30 120-20 20-70 30-90"/><path d="M-20 50c70-40 150-30 190 0s60 10 70-20 0-30 5-40"/></svg>
+{% elif f.shape == "sayfa" and example | length == 2 %}<div class="demo" aria-hidden="true" data-pagefind-ignore><code>{{ example[0] }}</code><svg width="34" height="16" viewBox="0 0 34 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 8h31M24 1l7 7-7 7"/></svg><div>{% for line in example[1] | lines %}<span>{{ line }}</span>{% endfor %}</div></div>
+{% elif f.shape == "balon" and example %}<div class="say" aria-hidden="true" data-pagefind-ignore>{% for line in example %}<span>{{ line }}</span>{% endfor %}</div>
+{% endif %}<h{{ level }}>{{ p.title }}</h{{ level }}><p>{{ p.summary }}</p><small>{{ f.made_with }}</small></a></div></li>
+{% endmacro %}
+
+{#- A resource: a strip to tear off. -#}
+{% macro strip(it) %}<li><a href="{{ it.url }}"><strong>{{ it.name }}</strong><span>{{ it.about }}</span></a></li>{% endmacro %}
+
+{#- A post in a list: a strip of paper with its date. -#}
+{% macro post(p) %}<li><a href="{{ p.url }}">{% if p.date %}<time datetime="{{ p.date }}">{{ p.date | date(t("date")) }}</time>{% endif %}<h2>{{ p.title }}</h2>{% if p.summary %}<p>{{ p.summary }}</p>{% endif %}</a></li>{% endmacro %}

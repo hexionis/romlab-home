@@ -1,0 +1,20 @@
+[[topics]]
+title = "Donanım"
+links = [
+  { name = "KiCad", url = "https://www.kicad.org/", about = "Şema ve devre kartı çizmek için, açık kaynak.", home = true },
+  { name = "ngspice", url = "https://ngspice.sourceforge.io/", about = "Devreyi kurmadan önce bilgisayarda denemek için.", home = true },
+]
+
+[[topics]]
+title = "Yazılım"
+links = [
+  { name = "Embedded Rust Book", url = "https://docs.rust-embedded.org/book/", about = "Mikrodenetleyicide Rust'a başlangıç. İngilizce.", home = true },
+  { name = "MDN", url = "https://developer.mozilla.org/", about = "Web'in bütün parçalarının başvuru kitabı.", home = true },
+]
+
+[[topics]]
+title = "Yazı ve yayın"
+links = [
+  { name = "Typst belgeleri", url = "https://typst.app/docs/", about = "Bu sitedeki yazıların yazıldığı dil.", home = true },
+  { name = "Coolify", url = "https://coolify.io/docs/", about = "Kendi sunucunda site yayımlamak için.", home = true },
+]

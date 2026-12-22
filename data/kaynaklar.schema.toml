@@ -1,0 +1,24 @@
+[topics]
+type = "list"
+required = true
+label = "Konular"
+
+[topics.items]
+type = "object"
+
+[topics.items.fields]
+title = { type = "string", required = true, label = "Konu" }
+
+[topics.items.fields.links]
+type = "list"
+required = true
+label = "Bağlantılar"
+
+[topics.items.fields.links.items]
+type = "object"
+
+[topics.items.fields.links.items.fields]
+name = { type = "string", required = true, max = 40, label = "Ad" }
+url = { type = "url", required = true, label = "Adres" }
+about = { type = "string", required = true, max = 120, label = "Tek cümle açıklama" }
+home = { type = "bool", default = false, label = "Ana sayfada göster" }

@@ -1,0 +1,25 @@
+schema_version = 1
+title = "Republic of Makers"
+base_url = "https://romlab.dev"
+default_lang = "tr"
+
+[menu]
+main = [
+  { title = "Projeler", url = "/projeler/" },
+  { title = "Blog", url = "/blog/" },
+  { title = "Kaynaklar", url = "/kaynaklar/" },
+  { title = "Hakkında", url = "/hakkinda/" },
+]
+
+[taxonomies]
+tags = { title = "Etiketler" }
+
+[feeds]
+formats = ["atom", "rss"]
+
+[extra]
+github = "https://github.com/hexionis"
+
+# `typeset dev` ile çalışırken taslaklar ve ileri tarihli yazılar da görünür.
+[env.development]
+build = { drafts = true, future = true }

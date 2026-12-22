@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+{% set f = page.frontmatter %}{% set related = f.project | default("") %}{% set project = f.made_with is defined and f.made_with %}
+<article>
+<header class="wrap page-head"><h1>{{ page.title }}</h1>{% if page.summary %}<p>{{ page.summary }}</p>{% endif %}
+{% if page.date and not project %}<p class="meta"><time datetime="{{ page.date }}">{{ page.date | date(t("date")) }}</time><span>{{ t("minutes", n=page.reading_time) }}</span>{% for term in page.term_links.tags | default([]) %}<a href="{{ term.url }}">{{ term.name }}</a>{% endfor %}</p>
+{% endif %}</header>
+<div class="wrap reading"><div class="lift"><div class="sheet prose">
+{{ page.content }}
+</div></div>
+{% if project %}<aside data-pagefind-ignore><dl>
+<dt>{{ t("status") }}</dt><dd>{{ f.status }}</dd><dt>{{ t("field") }}</dt><dd>{{ f.field }}</dd><dt>{{ t("made_with") }}</dt><dd>{{ f.made_with }}</dd><dt>{{ t("started") }}</dt><dd><time datetime="{{ page.date }}">{{ page.date | date("[month repr:long] [year]") }}</time></dd></dl>
+{% if f.source %}<p><a class="more" href="{{ f.source }}">{{ t("source") }}</a></p>
+{% endif %}{% if f.site %}<p><a class="more" href="{{ f.site }}">{{ t("site") }}</a></p>
+{% endif %}{% set slug = page.path | split("/") | last | replace(".typ", "") %}{% set posts = collections.blog | default([]) | selectattr("frontmatter.project", "equalto", slug) | list %}{% if posts %}<h2>{{ t("about_project") }}</h2><ul>{% for p in posts %}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+{% endif %}</aside>
+{% elif page.toc | length > 1 or related %}<aside data-pagefind-ignore>
+{% if related %}{% for p in collections.projeler if p.path == "/content/projeler/" ~ related ~ ".typ" %}<h2>{{ t("project") }}</h2><p><a class="more" href="{{ p.url }}">{{ p.title }}</a></p>{% endfor %}
+{% endif %}{% if page.toc | length > 1 %}<nav aria-labelledby="toc"><h2 id="toc">{{ t("contents") }}</h2><ol>{% for entry in page.toc %}<li><a href="#{{ entry.id }}">{{ entry.title }}</a></li>{% endfor %}</ol></nav>
+{% endif %}</aside>
+{% endif %}</div>
+{% if page.date and not project and (page.previous or page.next) %}<nav class="wrap pager">{% if page.previous %}<a class="more" href="{{ page.previous.url }}" rel="prev">{{ t("newer") }}: {{ page.previous.title }}</a>{% endif %}{% if page.next %}<a class="more" href="{{ page.next.url }}" rel="next">{{ t("older") }}: {{ page.next.title }}</a>{% endif %}</nav>
+{% endif %}</article>
+{% endblock %}
