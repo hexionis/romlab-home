@@ -12,3 +12,5 @@
 Interpres büyük belgeleri biçimini bozmadan çevirir. Yazdığın metni, ekranda gördüğün yazıyı ve konuşmayı da canlı çevirir. Çeviri motoru DeepL olduğu için bir DeepL API anahtarı gerekir.
 
 Linux ve Windows için hazır paketleri depodaki sürümler sayfasındadır.
+
+#grid(columns: (1fr, 1fr), gutter: 1.5em)[Deneme notu][]

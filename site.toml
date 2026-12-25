@@ -2,6 +2,7 @@ schema_version = 1
 title = "Republic of Makers"
 base_url = "https://romlab.dev"
 default_lang = "tr"
+author = "hexionis"
 
 [menu]
 main = [
